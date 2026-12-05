@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أرقام المنتجات</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--tx:#1d1d1b;--mu:#6b6a64;--ac:#1f7a4d;--bd:#dedbd2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161715;--card:#222320;--tx:#f1efe8;--mu:#a09e95;--ac:#5fcf9a;--bd:#35362f}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:10px 12px;border-bottom:1px solid var(--bd);z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+input{width:100%;box-sizing:border-box;font-size:20px;padding:12px 14px;border:2px solid var(--ac);border-radius:12px;background:var(--card);color:var(--tx)}
+#n{font-size:13px;color:var(--mu);margin-top:6px}
+main{padding:8px 12px 24px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;margin:8px 0}
+.code{font-size:30px;font-weight:800;color:var(--ac);letter-spacing:1px;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}.pr{font-size:26px;font-weight:800;direction:ltr;white-space:nowrap}.pr small{font-size:14px;font-weight:600;color:var(--mu)}
+.ar{font-size:20px;font-weight:700;margin-top:2px}
+.fr{font-size:17px;color:var(--mu);direction:ltr;text-align:right;margin-top:2px}
+.e{text-align:center;color:var(--mu);padding:30px}
+</style>
+</head>
+<body>
+<header>
+<input id="q" type="search" placeholder="ابحث بالعربية أو الفرنسية…" autocomplete="off">
+<div id="n"></div>
+</header>
+<main id="r"></main>
+<script>
+const RAW=`2700510|ABRICOT SEC AU KG|مشمش مجفف
+2000003018789|ABRICOT SECS 100G|مشمش مجفف
+2000003018864|ABRICOT SECS 200G|مشمش مجفف
+2700849|AIL ROUGE AU KG|ثوم أحمر
+2000003134847|AIL SECHE POT 100 G|ثوم مجفف
+2704313|ALUN CHAABA|شبة
+2704156|AMANDE BELDI|لوز بلدي
+2000003120086|AMANDE BLANCHIE EN KG|لوز أبيض مقشر
+2000003120093|AMANDE EFFILEE EN KG|لوز شرائح
+2705114|AMANDE GRILLE AVEC COQUILLE ( KG)|لوز محمص بالقشر
+2000003120109|AMANDE HACHEE EN KG|لوز مفروم
+2701059|AMANDE MARCONA AU KG|لوز ماركونا
+2000003120116|AMANDE POUDRE EN KG|لوز مطحون
+2000003018758|AMANDE RIFFI 100G|لوز ريفي
+2000003018765|AMANDE RIFFI 200G|لوز ريفي
+2700512|AMANDE RIFFI AU KG|لوز ريفي
+2000003049165|AMANDE ROUSSI 100G|لوز روسي
+2000003018895|AMANDE ROUSSI 200G|لوز روسي
+2700517|AMANDE ROUSSI AU KG|لوز روسي
+2000003438198|AMANDES CHIA 100G|لوز بالشيا
+2000003438204|AMANDES CHILI 100G|لوز بالفلفل الحار
+2000003438235|AMANDES FUMEE 100G|لوز مدخن
+2000003438242|AMANDES SESAME 100G|لوز بالسمسم
+2704611|AMANDES AUX PAVOT VRAC|لوز بالخشخاش
+2705106|AMANDES CARAMELISEES A L ANIS ( KG)|لوز مكرمل بالحبة الحلوة
+2700899|AMANDES CARAMELISEES A L AVOINE ( KG)|لوز مكرمل بالشوفان
+2705108|AMANDES CARAMELISEES AU CHIA ( KG)|لوز مكرمل بالشيا
+2700891|AMANDES CARAMELISEES AU FRAISE ( KG)|لوز مكرمل بالفراولة
+2704034|AMANDES FOUREES MARDENGO|لوز محشو مردنغو
+2000003438259|AMANDES FROMAGE ROUGE 100G|لوز بالجبن الأحمر
+2704610|AMANDES FROMAGE VRAC|لوز بالجبن
+2705107|AMANDES GRILLEES AU LIN ( KG)|لوز محمص بالكتان
+2700506|AMANDES GRILLEES AU SESAME ( KG)|لوز محمص بالسمسم
+2700685|AMANDES SALEES|لوز مملح
+2704612|AMANDES WASABI VRAC|لوز بالواسابي
+2000002758303|AMLOU 250 G|أملو
+2000002758327|AMLOU 500 G|أملو
+2704566|AMLOU AU AMANDES|أملو باللوز
+2704804|ANANAS SECHES|أناناس مجفف
+2704600|BADYANA|بادیان
+2704037|BANANES CHIPS|شيبس الموز
+2703298|BONBONS AUX FRUITS IMPORT AU KG|حلوى بالفواكه مستوردة
+2702541|BONBONS AUX FRUITS LOCAL AU KG|حلوى بالفواكه محلية
+2704017|BONBONS CHOCOLAT 1ER CHOIX IMPORT|حلوى شوكولاتة ممتازة مستوردة
+2704020|BONBONS CHOCOLAT LOCAL|حلوى شوكولاتة محلية
+2704615|CACAHUETES CHILI VRAC|كاوكاو بالفلفل الحار
+2704613|CACAHUETES FROMAGE|كاوكاو بالجبن
+2701060|CACAHUETTE AVEC COQUILLE AU KG|كاوكاو بالقشر
+2700519|CACAHUETTE BLANCHE|كاوكاو أبيض
+2700521|CACAHUETTE ROUGE|كاوكاو أحمر
+2700686|CACAHUETTE SALEES|كاوكاو مملح
+2000003019021|CACAHUETTE SALEES 100G|كاوكاو مملح
+2000003019038|CACAHUETTE SALEES 200G|كاوكاو مملح
+2700278|CACAHUETTES SUCREE AU KG|كاوكاو محلى
+2704605|CAMOMILLE SECHEE BABOUNJ|بابونج مجفف
+2700695|CANNELLE ENTIER|قرفة كاملة
+2700745|CANNELLE MOULU|قرفة مطحونة
+2000003018468|CANNELLE MOULU 100G|قرفة مطحونة
+2704024|CARAMEL AU KG IMPORT|كراميل مستورد
+2704026|CARAMEL AU KG LOCAL|كراميل محلي
+2704076|CARDAMOME|هيل
+2700696|CLOU DE GIROFLE|قرنفل
+2700572|COCO RAPE AU KG|جوز الهند مبشور
+2700697|CORIANDRE MOULU|كسبر مطحون
+2704070|CRANBERRIES|توت بري أحمر
+2700711|CUMIN ENTIER|كمون حب
+2700698|CUMIN MOULU|كمون مطحون
+2000003018420|CUMIN MOULU 100G|كمون مطحون
+2000002850236|CUMIN MOULU 50 G|كمون مطحون
+2000003246687|CURCUMA ENTIER|كركم حب
+2700713|CURCUMA MOULU|كركم مطحون
+2000003018451|CURCUMA MOULU 100G|كركم مطحون
+2000002850342|CURCUMA MOULU 50 G|كركم مطحون
+2704909|DATTE MAJHOULES GOURMET|تمر مجهول
+2000001168615|DATTE RAVIER 250G|تمر في علبة
+3191220000035|DATTE RAVIER 500G|تمر في علبة
+2000002751359|DATTE SOUKARI 1KG NASM|تمر سكري
+2700325|DATTES FARCI AUX AMANDES AU KG|تمر محشو باللوز
+2700326|DATTES FARCI AUX NOIX AU KG|تمر محشو بالجوز
+2704079|DCHICHA|دشيشة
+2706941|DRAGEES AU KG|دراجي
+2704027|DRAGEES AU KG AMANDES|دراجي باللوز
+2000003162734|EAU DE ROSE|ماء الورد
+2000003132621|EPICE BASTELA POULET 100G|توابل بسطيلة الدجاج
+2000003132607|EPICE CHAWARMA 100G|توابل شاورما
+2706947|EPICE CHAWARMA POULET AU KG|توابل شاورما الدجاج
+2706948|EPICE CHAWARMA VIANDE AU KG|توابل شاورما اللحم
+2706949|EPICE COUSCOUS LEGUMES AU KG|توابل كسكس بالخضر
+2000003169979|EPICE COUSCOUS POT 100 G|توابل كسكس
+2706970|EPICE COUSCOUS RAISIN AU KG|توابل كسكس بالزبيب
+2706971|EPICE CURRY AU KG|توابل كاري
+2000003169986|EPICE CURRY POT 100 G|توابل كاري
+2000003153985|EPICE DE KABAB 100G|توابل كباب
+2706973|EPICE GRILLADE AU KG|توابل مشويات
+2000003132584|EPICE HARIRA 100G|توابل حريرة
+2706974|EPICE HARIRA AU KG|توابل حريرة
+2000003132591|EPICE KEFTA 100G|توابل كفتة
+2706975|EPICE KEFTA AU KG|توابل كفتة
+2706977|EPICE PAELLA AU KG|توابل باييا
+2000003170005|EPICE PASTILLE DE POISSON POT 100 G|توابل بسطيلة السمك
+2000003132577|EPICE PIZZA 100G|توابل بيتزا
+2706946|EPICE PIZZA AU KG|توابل بيتزا
+2000003132614|EPICE POISSON 100G|توابل السمك
+2706978|EPICE POISSON AU KG|توابل السمك
+2000003153992|EPICE POULET 100G|توابل الدجاج
+2706979|EPICE POULET AU KG|توابل الدجاج
+2000003169993|EPICE RAS EL HANOUT POT 100 G|رأس الحانوت
+2706983|EPICE SAVEUR CHINOISE AU KG|توابل نكهة صينية
+2000003153978|EPICE VIANDE 100G|توابل اللحم
+2000003069200|FEVE COMPLET 400G|فول كامل
+2708134|FEVE COMPLET AU KG|فول كامل
+2000003069217|FEVE FUILLIA 400G|فول مقشر (فيليا)
+2708237|FEVE FUILLIA AU KG|فول مقشر (فيليا)
+2000003069194|FEVE GNAWA 400G|فول كناوة
+2000003018956|FEVES CASSEES 400G|فول مكسر
+2000003018987|FEVES CASSEES 900G|فول مكسر
+2700738|FEVES CASSEES AU KG|فول مكسر
+2000003309085|FIGUE 500 G BARQUETTE|تين مجفف في علبة
+2000003309092|FIGUE 250 G BARQUETTE|تين مجفف في علبة
+2701812|FIGUE EXTRA|تين مجفف ممتاز
+2000003403196|FIGUE FILI RE 1KG|تين مجفف
+2000003403219|FIGUE FILI RE 250G|تين مجفف
+2000003403202|FIGUE FILI RE 500G|تين مجفف
+2701221|FIGUES TURQUES|تين تركي
+2000003053667|FLOCONS D AVOINE 900G|رقائق الشوفان
+2704075|FRAISES SECHES|فراولة مجففة
+2706942|GELIFIES AU KG|حلوى جيلي
+2000003164196|GHASSOUL GOMMAGE|غاسول للتقشير
+2704310|GHASSOUL NATURE|غاسول طبيعي
+2000003246694|GINGEMBRE ENTIER|زنجبيل حب
+2700715|GINGEMBRE MOULU|زنجبيل مطحون
+2000003018444|GINGEMBRE MOULU 100G|زنجبيل مطحون
+2000002850359|GINGEMBRE MOULU 50 G|زنجبيل مطحون
+2704073|GINGEMBRE SECHES|زنجبيل مجفف
+2000003162871|GOMMAGE A LA NOIX DE COCO|مقشر بجوز الهند
+2000003162864|GOMMAGE AU SUCRE|مقشر بالسكر
+2000002738619|GOMME ARABIQUE|صمغ عربي
+2704029|GOMMES IMPORT AU KG|حلوى صمغية مستوردة
+2704033|GOMMES LOCALES AU KG|حلوى صمغية محلية
+2700716|GRAIN D ANIS|حبة حلاوة
+2700718|GRAIN DE GENIVIER|عرعار
+2702702|GRAIN DE SESAME NORMAL AU KG|سمسم عادي
+2700560|GRAIN DE SESAME BELDI|سمسم بلدي
+2700494|GRAIN DE SESAME EXTRA|سمسم ممتاز
+2000003053636|GRAINE DE CHIA 400G|بذور الشيا
+2000003053629|GRAINE DE CHIA 900G|بذور الشيا
+2000003053650|GRAINE DE FENUGREC 400G|حب الحلبة
+2000003053643|GRAINE DE FENUGREC 900G|حب الحلبة
+2000003053568|GRAINE DE QUINOA 400G|كينوا
+2000003053551|GRAINE DE QUINOA 900 G|كينوا
+2703324|GRAINE DE NIGELLE SANOUJ|حبة البركة (سانوج)
+2704595|GRAINES DE CRESSON HAB RECHAD|حب الرشاد
+2704596|GRAINES DE LIN ZARIIT LKTAN|بزر الكتان
+2703348|GRAINS D ILLANE|حب الإيلان
+2000003018772|HARICOT GRAND 400G|لوبيا كبيرة
+2000003018796|HARICOT GRAND 900G|لوبيا كبيرة
+2700492|HARICOT GRAND AU KG|لوبيا كبيرة
+2000002849872|HARICOT PETIT 250 G|لوبيا صغيرة
+2000002849889|HARICOT PETIT 500 G|لوبيا صغيرة
+2704592|HARMEL|حرمل
+2706834|HENNE NATURE AU KG|حناء طبيعية
+2706992|HERBE DE PROVENCE AU KG|أعشاب بروفانس
+6111085013596|HUILE D ARGAN CULINAIRE 250 ML|زيت أركان غذائي
+6111085013589|HUILE D ARGAN CULINAIRE 500 ML|زيت أركان غذائي
+2701814|KHAROUB AU KG|خروب
+2000002738657|KHHOL|كحل
+2000003162727|KISSE GANTS|كيس الحمام
+2704805|KIWI SECHES|كيوي مجفف
+2700539|KRICHLATTES AU KG|كريشلات
+2000003162741|LA LAVANDE EN POUDRE|خزامى مطحون
+2704603|LA SAUGE SALMYA|مريمية (سالمية)
+2000002738671|LA3KR LFASSI|عكر فاسي
+2704604|LAVANDE SECHEE AU KG|خزامى مجففة
+2000003018727|LENTILLE EXTRA 400G|عدس ممتاز
+2000003018741|LENTILLE EXTRA 900G|عدس ممتاز
+2700741|LENTILLE EXTRA AU KG|عدس ممتاز
+2000002849902|LENTILLE NORMAL 250 G|عدس عادي
+2000002849926|LENTILLE NORMAL 500 G|عدس عادي
+2000003053681|LENTILLE ROUGE / CORAIL 400G|عدس أحمر
+2000003053674|LENTILLE ROUGE / CORAIL 900G|عدس أحمر
+2702697|LENTILLES NORMALE AU KG|عدس عادي
+2704606|LHALBA|الحلبة
+2704577|LUPIN TERMES|ترمس
+2000003162697|M HAKKA|محكة
+2704077|MACIS FLEUR DE MUSCADE|بسباسة (زهرة جوزة الطيب)
+2000003019014|MAIS 900G|ذرة
+2000003018994|MAIS 400G|ذرة
+2700490|MAIS AU KG|ذرة
+2708732|MAIS BARBECUE|ذرة باربيكيو
+2701842|MANGUES SECHES EN TRANCHES AU KG|مانغو مجففة شرائح
+2706993|MELANGE 4 EPICES AU KG|خليط 4 توابل
+2701813|MELANGE ASIATIQUE|خليط آسيوي
+2701061|MELANGE EXOTIQUE AU KG|خليط استوائي
+2704069|MELANGE NOUGGET|خليط نوغا
+2703858|MELANGE NOUGGET LOCAL|خليط نوغا محلي
+2703796|MESAKHEN AU KG|مسخن
+2700106|MIXTE TROPICAL ANANAS+BANANE AU KG|خليط أناناس وموز
+2704078|MROUZIA|مروزية
+2000003162895|NILA INDIGO|نيلة
+2700108|NOISETTE SANS COQUILLE|بندق بدون قشر
+2705116|NOIX DE BRESIL ( KG)|جوز البرازيل
+2000003018376|NOIX DE CAJOU 100G|كاجو
+2000003018383|NOIX DE CAJOU 200G|كاجو
+2000003438266|NOIX DE CAJOU CHILI 100G|كاجو بالفلفل الحار
+2000003438273|NOIX DE CAJOU FEUILLETINE 100G|كاجو بالفوييتين
+2000003438280|NOIX DE CAJOU FROMAGE 100G|كاجو بالجبن
+2704504|NOIX DE CAJOU FROMAGE VRAC|كاجو بالجبن
+2701058|NOIX DE CAJOU GRILLE AU KG|كاجو محمص
+2700302|NOIX DE COQUILLE|جوز بالقشر
+2705117|NOIX DE GOJI ( KG)|غوجي
+2705115|NOIX DE MACADAMIA ( KG)|ماكاداميا
+2700723|NOIX DE MUSCADE|جوزة الطيب
+2700536|NOIX DE PECAN|جوز البيكان
+2000003018529|NOIX DECORTIQUE 100G|جوز مقشر
+2000003018543|NOIX DECORTIQUE 200G|جوز مقشر
+2700301|NOIX DECORTIQUE AU KG|جوز مقشر
+2000003134854|OIGNONS SECHE POT 100 G|بصل مجفف
+2000002857969|ORIGAN ZAATAR|زعتر
+2000003169962|PA DE FRT|—
+2000003132638|PACK 6 POT D EPICES 100G|علبة 6 توابل
+2704072|PAMPLEMOUSSE SECHE|غريب فروت مجفف
+62905435|PATE DE DATTES|عجينة التمر
+693724|PATE DE FRUIT|عجينة الفواكه
+2000003438297|PECAN FEUILLETINE 100G|بيكان بالفوييتين
+2000003162703|PIERRE PONCE COLOREE|حجر الخفاف ملون
+2000003162710|PIERRE PONCE NORMALE|حجر الخفاف عادي
+2000003075584|PIGNONS DE PIN 400G|صنوبر
+2000003075591|PIGNONS DE PIN 900G|صنوبر
+2000003246731|PIGNONS DE PIN AU KG|صنوبر
+2700725|PIMENT DOUX MOULU|فلفل حلو مطحون
+2000003018437|PIMENT DOUX MOULU 100G|فلفل حلو مطحون
+2000002850366|PIMENT DOUX MOULU 50 G|فلفل حلو مطحون
+2700640|PIMENT FORT SOUDANYA|فلفل حار سودانية
+2000003018475|PIMENT FORT 100G|فلفل حار
+2703859|PIMENT FORT ENTIER|فلفل حار حب
+2700746|PIPETTE COURGETTE|بزر القرع
+2000003018925|PISTACHE 100G|فستق
+2000003018949|PISTACHE 200G|فستق
+2700850|PISTACHE AU KG|فستق
+2704074|POIRES SECHES|إجاص مجفف
+2000003018819|POIS CASSE 400G|جلبانة مكسرة
+2000003018888|POIS CASSE 900G|جلبانة مكسرة
+2700739|POIS CASSE AU KG|جلبانة مكسرة
+2705125|POIS CHICHE A LA VANILLE ( KG)|حمص بالفانيلا
+2705119|POIS CHICHE AU COCO RAPE ( KG)|حمص بجوز الهند
+2705122|POIS CHICHE AU PIMENT FORT ( KG)|حمص بالفلفل الحار
+2700480|POIS CHICHE GRILLE|حمص محمص
+2700743|POIS CHICHE GROS CALIBRE|حمص كبير
+2000003018901|POIS CHICHE GROS CALIBRE 400G|حمص كبير
+2000003018932|POIS CHICHE GROS CALIBRE 900G|حمص كبير
+2700742|POIS CHICHE MOYEN CALIBRE|حمص متوسط
+2000002849988|POIS CHICHE NORMAL 250 G|حمص عادي
+2000002850144|POIS CHICHE NORMAL 500 G|حمص عادي
+2700693|POIVRE BLANC ENTIER|فلفل أبيض حب
+2700688|POIVRE BLANC MOULU|فلفل أبيض مطحون
+2700851|POIVRE NOIR ENTIER|فلفل أسود حب
+2700687|POIVRE NOIR MOULU|فلفل أسود مطحون
+2000003018406|POIVRE NOIR MOULU 100 G|فلفل أسود مطحون
+2000003018680|PRUNEAUX GROS CALIBRE 100G|برقوق مجفف كبير
+2000003018697|PRUNEAUX GROS CALIBRE 200G|برقوق مجفف كبير
+2701220|PRUNEAUX GROS CALIBRE AU KG|برقوق مجفف كبير
+2700589|PRUNEAUX MOYEN CALIBRE AU KG|برقوق مجفف متوسط
+2704155|RAISIN NOIR BELDI|زبيب أسود بلدي
+2000003018710|RAISINS SECS GOLDEN 100G|زبيب ذهبي
+2000003018734|RAISINS SECS GOLDEN 200G|زبيب ذهبي
+2700574|RAISINS SECS GOLDEN AU KG|زبيب ذهبي
+2703799|RAISINS SECS GOLDEN EXTRA|زبيب ذهبي ممتاز
+2000003018567|RAISINS SECS NOIRS 100G|زبيب أسود
+2000003018666|RAISINS SECS NOIRS 200G|زبيب أسود
+2700580|RAISINS SECS NOIRS AU KG|زبيب أسود
+2000003053704|RIZ BASMATI 400G|أرز بسمتي
+2000003053698|RIZ BASMATI 900G|أرز بسمتي
+2702770|RIZ BASMATI VRAC|أرز بسمتي
+2000002850168|RIZ BLANC 250 G|أرز أبيض
+2000003018642|RIZ BLANC 400G|أرز أبيض
+2000002850182|RIZ BLANC 500 G|أرز أبيض
+2000003018703|RIZ BLANC 900G|أرز أبيض
+2705533|RIZ BLANC AU KG|أرز أبيض
+2000003018390|RIZ JAUNE 400G|أرز أصفر
+2000003018413|RIZ JAUNE 900G|أرز أصفر
+2700493|RIZ JAUNE AU KG|أرز أصفر
+2704602|ROMARIN AZIR|إكليل الجبل (أزير)
+2000003162888|ROSE EN POUDRE|ورد مطحون
+2704608|ROSE SECHEE LWARD|ورد مجفف
+2000002738596|SAFRAN|زعفران
+2704311|SAVON BELDI NATURE AU KG|صابون بلدي طبيعي
+2000003162680|SAVON BELDI NATUREL|صابون بلدي طبيعي
+2704607|SEEDR VRAC|سدر
+2704594|SMEN NORMAL|سمن عادي
+2000003069224|SOJA 400G|صوجا
+2705198|SOJA AU KG|صوجا
+2000003162901|SOKLA BLANCHE|سكلة بيضاء
+2704598|SOUNBOL|سنبل
+2000002738633|SWAK|سواك
+2700641|THYM ENTIER|زعتر حب
+2704071|TOMATE CERISE SECHES|طماطم كرزية مجففة
+2704601|VERVEINE LOUIZA|لويزة`;
+const PR=`279,27.9,55.9,65.9,15.9,15.9,139.9,159.9,209.9,199,209.9,198.9,189,13.9,27.9,139,14.9,29.9,145.9,24.9,33.9,33.9,24.9,150,199,199,199,199,86.9,33.9,159,199,199,155,155,79.9,157.9,309.9,199,230,95,130,37.5,115,105,64.5,64.5,20.9,44.9,48.9,59,6.5,11.9,22.9,105,75.9,79.9,8.5,99.9,59.9,590,224.9,47.9,35.9,165,169.9,142.9,14.9,0,61.9,55.9,5.9,0,190.9,7.9,15.5,49.9,215,215,8.9,105,99.9,29.9,12.9,12.9,104.9,82.9,81.95,12.9,81.95,62.95,12.9,12.9,82.9,12.9,82.9,12.9,82.9,82.9,12.9,12.9,97,12.9,82.9,12.9,82.9,12.9,82.9,12.9,8.5,19.9,7,16.9,12.5,8.5,16.9,21.5,69,34,144.9,135,34,69,189,19.9,164.9,149,20.9,15.5,79.9,79.5,8.5,3.5,130.5,89.9,89.9,9.9,99,69.9,72.9,29.9,29.9,54.9,59.9,38.9,85.9,10.9,23.9,32.92,67.9,37,38.5,24.9,15.5,10.9,21.9,22.9,0,0,21.5,49.9,99.9,217,429,45.9,7.9,24.9,169,17.5,20.9,60.9,9.5,89.9,7.5,15.9,14.9,3.5,6.9,10.9,22.9,9.45,24.9,22.9,12.9,466.9,15.9,8.5,15.9,65.9,169,80,82.5,81.9,110,49.9,99,119,122.5,19.9,250,439,23.9,47.9,37.9,29.9,37.9,220.9,239,85.9,249,580,369.9,165,16.5,32.9,145,15.9,136.9,126.9,79.9,159,26.9,119,45.9,12.9,12.9,249.9,445.9,599,49,4.95,2.25,67.9,7.5,73.9,105,28.9,56.9,269,135.9,7.9,16.9,17.9,109,109,109,31.9,27.9,12.9,27.9,18.9,5.9,11.9,175,180.9,149,159,16.9,8.5,20,81.9,69.9,114,8.9,17.9,89,143,7.9,14.9,69,21.09,44.9,49,4.9,8.9,9.5,17.9,17.9,8.9,17.9,14.9,22.9,44.9,305.9,11.9,15.9,16.9,37.9,125.9,9,21.9,19.9,21.9,5,119,150.9,179`.split(',');
+function sfx(f){let m;
+ if(m=f.match(/(\d+) ?ML/))return' '+m[1]+' مل';
+ if(m=f.match(/(\d+) ?KG/))return' '+m[1]+' كلغ';
+ if(m=f.match(/(\d+) ?G\b/))return' '+m[1]+' غ';
+ if(/\bKG\b/.test(f))return' (بالكيلو)';
+ return'';}
+const D=RAW.split('\n').map((l,i)=>{const[c,f,a]=l.split('|');const pr=PR[i];
+ const fr=f.replace(/\s+/g,' ').trim();
+ const ar=a==='—'?'—':a+sfx(fr);
+ return{c,fr,ar,pr,k:norm(c+' '+fr+' '+ar)}});
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f\u0640]/g,'')
+ .replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^a-z0-9\u0600-\u06ff ]/g,' ')}
+const q=document.getElementById('q'),r=document.getElementById('r'),n=document.getElementById('n');
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function go(){
+ const t=norm(q.value).split(/\s+/).filter(Boolean);
+ const res=D.filter(p=>t.every(w=>p.k.includes(w)));
+ n.textContent=res.length+' من '+D.length+' منتج';
+ r.innerHTML=res.length?res.map(p=>'<div class="c"><div class="top"><div class="code">'+p.c+'</div><div class="pr">'+(+p.pr?p.pr.replace('.',',')+' <small>درهم</small>':'<small>بدون سعر</small>')+'</div></div><div class="ar">'+esc(p.ar)+'</div><div class="fr">'+esc(p.fr)+'</div></div>').join(''):'<div class="e">لا توجد نتيجة</div>';
+}
+q.addEventListener('input',go);go();
+</script>
+</body>
+</html>
